@@ -167,7 +167,7 @@ export const conferences: Conference[] = [
     area: "Machine Learning",
     location: "Tokyo, Japan",
     website: "https://learningtheory.org/colt2027/",
-    submissionLink: "https://learningtheory.org/colt2027/cfp.html",
+    submissionLink: "https://www.learningtheory.org/colt2027/cfp.html",
     deadline: {
       year: 2027,
       month: 1,
@@ -274,7 +274,7 @@ export const conferences: Conference[] = [
     },
     location: "JW Marriott Hotel Hanoi, Vietnam",
     website: "https://warwick.ac.uk/fac/sci/dcs/aamas2027/",
-    submissionLink: "https://warwick.ac.uk/fac/sci/dcs/aamas2027/calls/",
+    submissionLink: "https://warwick.ac.uk/fac/sci/dcs/aamas2027/calls/call-for-main-track/",
     deadline: {
       year: 2026,
       month: 10,
@@ -581,7 +581,7 @@ export const conferences: Conference[] = [
       minute: 0,
       offset: "+00:00",
     },
-    note: "SIGGRAPH 2027 Technical Papers: submission form and conflicts due Jan 21, paper due Jan 28, and upload due Jan 29, 2027, each at 22:00 UTC. The conference is Aug 8–12 in Anaheim.",
+    note: "SIGGRAPH 2027 Technical Papers: submission form due Jan 21, paper due Jan 28, and uploads and conflicts due Jan 29, 2027, each at 22:00 UTC. The conference is Aug 8–12 in Anaheim.",
   },
   {
     id: "facct",
