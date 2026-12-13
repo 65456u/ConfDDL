@@ -1,5 +1,6 @@
 "use client";
 
+import { Timeline } from "./Timeline";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 
@@ -459,6 +460,7 @@ export default function Home() {
               {conf.acronym}
             </span>
             <span className="text-xs text-slate-500">{conf.name}</span>
+            <Timeline conf={conf} />
             <div className="mt-2 flex flex-wrap gap-3 text-xs">
               <Link
                 href={conf.website}
