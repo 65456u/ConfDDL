@@ -36,9 +36,13 @@ export const Timeline = memo(function Timeline({ conf }: { conf: Conference }) {
     <>
       <button type="button" aria-haspopup="dialog" aria-label={title}
         onClick={() => dialog.current?.showModal()}
-        className="mt-2 flex w-fit cursor-pointer items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800 hover:bg-emerald-100">
-        {conf.isRolling ? "Review timeline" : "Timeline"}
-        <span aria-hidden="true">→</span>
+        className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800 hover:bg-emerald-100">
+        <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+          <rect x="3" y="5" width="18" height="16" rx="3" />
+          <path d="M7 3v4m10-4v4M3 10h18M7 15h3m4 0h3" />
+        </svg>
+        View
       </button>
       <dialog ref={dialog} aria-label={title}
         className="fixed inset-0 m-auto max-h-[85dvh] w-[min(92vw,32rem)] rounded-2xl bg-white text-left text-slate-900 shadow-2xl backdrop:bg-slate-950/45">

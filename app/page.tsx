@@ -460,7 +460,6 @@ export default function Home() {
               {conf.acronym}
             </span>
             <span className="text-xs text-slate-500">{conf.name}</span>
-            <Timeline conf={conf} />
             <div className="mt-2 flex flex-wrap gap-3 text-xs">
               <Link
                 href={conf.website}
@@ -510,6 +509,9 @@ export default function Home() {
             : conf.deadline
               ? countdown ?? "Loading…"
               : "TBA"}
+        </td>
+        <td className="px-2 py-4 text-center">
+          <Timeline conf={conf} />
         </td>
         <td className="px-4 py-4 text-sm text-slate-600">
           {conf.location ? (
@@ -770,6 +772,7 @@ export default function Home() {
                         />
                       </button>
                     </th>
+                    <th scope="col" className="px-2 py-3 text-center">Timeline</th>
                     <th
                       scope="col"
                       className="px-4 py-3"
@@ -903,6 +906,7 @@ export default function Home() {
                           />
                         </button>
                       </th>
+                      <th scope="col" className="px-2 py-3 text-center">Timeline</th>
                       <th
                         scope="col"
                         className="px-4 py-3"
