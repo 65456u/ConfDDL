@@ -6,6 +6,7 @@ type Schedule = {
   source?: string;
   review?: [stage: string, timing: string][];
   submission?: string;
+  pending?: string;
 };
 
 export const timelines: Partial<Record<string, Schedule>> = {
@@ -61,14 +62,20 @@ export const timelines: Partial<Record<string, Schedule>> = {
   rss: {
     submission: "Extended abstract",
     events: [
+      ["2027-02-05", "Stage 1 decision and rebuttal invitations"],
+      ["2027-02-12", "Rebuttal due · AoE"],
+      ["2027-02-26", "Stage 2 decision and extension invitations"],
       ["2027-04-16", "Invited final papers due"],
+      ["2027-04-19", "Supplementary material due · AoE"],
+      ["2027-04-30", "Acceptance notification"],
+      ["2027-05-14", "Camera-ready due · AoE"],
       ["2027-07-06", "Conference", "2027-07-11"],
     ],
   },
   siggraph: {
     events: [
-      ["2027-01-21", "Submission form and conflicts · 22:00 UTC"],
-      ["2027-01-29", "Upload deadline · 22:00 UTC"],
+      ["2027-01-21", "Submission form and author list · 22:00 UTC"],
+      ["2027-01-29", "Uploads, conflicts, expertise and review commitment · 22:00 UTC"],
       ["2027-08-08", "Conference", "2027-08-12"],
     ],
   },
@@ -76,6 +83,9 @@ export const timelines: Partial<Record<string, Schedule>> = {
     events: [
       ["2026-11-10", "Paper registration · AoE"],
       ["2026-11-23", "Supplementary material due"],
+      ["2027-01-25", "Reviews released"],
+      ["2027-01-25", "Rebuttal · AoE", "2027-02-01"],
+      ["2027-02-25", "Final decisions"],
       ["2027-06-20", "Workshops and tutorials", "2027-06-21"],
       ["2027-06-22", "Main conference", "2027-06-25"],
     ],
@@ -115,42 +125,76 @@ export const timelines: Partial<Record<string, Schedule>> = {
   iclr: {
     events: [
       ["2026-09-18", "Abstract due"],
+      ["2026-11-05", "Reviews released"],
+      ["2026-11-05", "Author–reviewer discussion", "2026-11-18"],
+      ["2026-11-19", "Reviewer–area chair discussion", "2026-12-16"],
+      ["2026-12-16", "Final decisions"],
       ["2027-04-26", "Conference", "2027-04-30"],
     ],
   },
   aistats: {
+    pending: "Camera-ready deadline",
+    submission: "Paper and supplementary material",
     events: [
       ["2026-09-29", "Abstract due"],
+      ["2026-10-15", "Review period", "2026-11-05"],
+      ["2026-10-30", "Workshop proposals due · AoE"],
+      ["2026-11-16", "Reviews released and rebuttal opens"],
+      ["2026-11-23", "Author–reviewer discussion", "2026-12-03"],
+      ["2027-01-20", "Decisions released"],
       ["2027-05-03", "Conference", "2027-05-06"],
     ],
   },
   aaai: {
     events: [
+      ["2026-06-17", "Author registration opens"],
+      ["2026-06-30", "Paper submissions open"],
       ["2026-07-21", "Abstract due"],
+      ["2026-07-31", "Supplementary material and code due · AoE"],
+      ["2026-09-24", "Phase 1 rejection notices"],
+      ["2026-10-24", "Author feedback", "2026-10-31"],
+      ["2026-11-30", "Main track decisions"],
       ["2027-02-16", "Conference", "2027-02-23"],
     ],
   },
   aamas: {
     events: [
+      ["2026-09-17", "OpenReview author registration"],
       ["2026-10-01", "Abstract due"],
+      ["2026-11-20", "Rebuttal", "2026-11-24"],
+      ["2026-12-21", "Author notification"],
+      ["2027-01-25", "Camera-ready due"],
       ["2027-05-03", "Conference", "2027-05-07"],
     ],
   },
   wsdm: {
+    pending: "Camera-ready deadline",
     events: [
       ["2026-08-17", "Abstract due"],
+      ["2026-11-02", "Author notification"],
       ["2027-02-15", "Conference", "2027-02-19"],
     ],
   },
   facct: {
+    pending: "Camera-ready deadline",
     events: [
       ["2026-10-27", "Abstract due"],
+      ["2026-12-22", "Reviews and first-round decisions"],
+      ["2027-01-28", "Revision and rebuttal due"],
+      ["2027-03-23", "Final decisions"],
       ["2027-06-21", "Conference", "2027-06-24"],
     ],
   },
   www: {
+    submission: "Long paper",
     events: [
-      ["2026-10-18", "Abstract due"],
+      ["2026-10-18", "Long paper abstract due · AoE"],
+      ["2026-11-09", "Short paper abstract due · AoE"],
+      ["2026-11-16", "Short paper due · AoE"],
+      ["2026-12-15", "Long paper results released"],
+      ["2026-12-15", "Long paper rebuttal", "2026-12-20"],
+      ["2027-01-04", "Long and short paper decisions"],
+      ["2027-01-31", "Final versions due · AoE"],
       ["2027-05-10", "Conference", "2027-05-14"],
     ],
   },
@@ -161,13 +205,23 @@ export const timelines: Partial<Record<string, Schedule>> = {
   },
   colt: {
     events: [
+      ["2027-03-29", "Expected rebuttal window", "2027-04-02"],
+      ["2027-05-03", "Author notification by this date"],
       ["2027-06-28", "Conference", "2027-07-02"],
     ],
   },
   ijcai: {
+    submission: "Main track · Full paper including appendix",
     events: [
-      ["2027-01-04", "Abstract due"],
-      ["2027-08-07", "Conference", "2027-08-13"],
+      ["2027-01-04", "Abstract due · 23:59 AoE"],
+      ["2027-01-11", "Author information due · 23:59 AoE"],
+      ["2027-01-18", "Non-primary paper payment due · 23:59 AoE"],
+      ["2027-02-25", "Summary rejection notices"],
+      ["2027-03-30", "Author response · ends 23:59 AoE", "2027-04-02"],
+      ["2027-04-21", "Paper decision"],
+      ["2027-05-07", "Camera-ready due · 23:59 AoE"],
+      ["2027-08-07", "Kyoto conference", "2027-08-13"],
+      ["2027-08-15", "Hengqin satellite event", "2027-08-17"],
     ],
   },
 };

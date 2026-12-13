@@ -62,6 +62,9 @@ export const Timeline = memo(function Timeline({ conf }: { conf: Conference }) {
               </li>
             ))}
           </ol>
+          {schedule?.pending && (
+            <p className="mt-4 text-sm text-slate-600">{schedule.pending} · TBA</p>
+          )}
           <p className="mt-4 rounded-lg bg-slate-50 p-3 text-xs leading-5 text-slate-600">
             {conf.isRolling
               ? schedule?.review ? "Review times vary by manuscript. These figures are guidance only."
