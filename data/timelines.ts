@@ -10,6 +10,18 @@ type Schedule = {
 };
 
 export const timelines: Partial<Record<string, Schedule>> = {
+  uai: {
+    events: [
+      ["2027-08-16", "Tutorials"],
+      ["2027-08-17", "Main conference", "2027-08-19"],
+      ["2027-08-20", "Workshops"],
+    ],
+  },
+  acmmm: {
+    events: [
+      ["2027-11-08", "Conference", "2027-11-12"],
+    ],
+  },
   icml: {
     source: "https://icml.cc/Conferences/2027/Dates",
     events: [
@@ -33,7 +45,8 @@ export const timelines: Partial<Record<string, Schedule>> = {
       ["2027-03-09", "Reviews and meta-reviews released"],
       ["2027-03-15", "Commitment due · AoE"],
       ["2027-05-07", "Acceptance notification"],
-      ["2027-05-21", "Withdrawal and camera-ready deadline · AoE"],
+      ["2027-05-21", "Withdrawal deadline · AoE"],
+      ["2027-05-21", "Camera-ready deadline · AoE"],
       ["2027-08-17", "Tutorials"],
       ["2027-08-18", "Workshops", "2027-08-19"],
       ["2027-08-20", "Main conference", "2027-08-22"],
@@ -44,6 +57,8 @@ export const timelines: Partial<Record<string, Schedule>> = {
     events: [
       ["2026-07-19", "Cycle 1 · Abstract due"],
       ["2026-07-26", "Cycle 1 · Paper due"],
+      ["2026-09-29", "Cycle 1 · Rebuttal", "2026-10-13"],
+      ["2026-11-14", "Cycle 1 · Notification"],
       ["2027-01-18", "Cycle 2 · Abstract due · AoE"],
       ["2027-03-22", "Cycle 2 · Rebuttal", "2027-04-04"],
       ["2027-05-03", "Cycle 2 · Notification"],
@@ -55,7 +70,8 @@ export const timelines: Partial<Record<string, Schedule>> = {
     events: [
       ["2027-01-14", "Abstract due · AoE"],
       ["2027-04-05", "Notification"],
-      ["2027-04-30", "Camera-ready and author registration · AoE"],
+      ["2027-04-30", "Camera-ready submission · AoE"],
+      ["2027-04-30", "Author registration · AoE"],
       ["2027-07-19", "Conference", "2027-07-24"],
     ],
   },
