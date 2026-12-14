@@ -1,35 +1,27 @@
 "use client";
 
-import { Timeline } from "./Timeline";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 
+import { type Conference, conferences, areaOrder } from "@/data/conferences";
+import { Timeline } from "./Timeline";
+import { MobileVenues } from "./MobileVenues";
 import {
-  type Conference,
-  conferences,
-  areaOrder,
-  type ConferenceDeadline,
-} from "@/data/conferences";
+  type SortDirection,
+  type SortKey,
+  type SortState,
+  type ViewMode,
+  deadlineDateFor,
+  formatAcceptanceRate,
+  formatCountdown,
+  formatDeadlineLabel,
+  formatSubmissionCount,
+  getLocationHref,
+  submissionCountFor,
+  slugify,
+} from "./venues";
 
 type Grouped = Record<string, Conference[]>;
-type SortKey =
-  | "default"
-  | "area"
-  | "acronym"
-  | "deadline"
-  | "countdown"
-  | "location"
-  | "acceptanceRate"
-  | "submissions";
-type SortDirection = "asc" | "desc";
-
-interface SortState {
-  key: SortKey;
-  direction: SortDirection;
-}
-
-type ViewMode = "combined" | "sectioned";
-
 const viewOptions: Array<{ id: ViewMode; label: string }> = [
   { id: "combined", label: "All conferences" },
   { id: "sectioned", label: "Group by area" },
@@ -45,88 +37,7 @@ const areaPriority: Record<string, number> = [...areaOrder, ...DEFAULT_AREA_ORDE
   {} as Record<string, number>,
 );
 
-const MONTH_LABELS = [
-  "Jan",
-  "Feb",
-  "Mar",
-  "Apr",
-  "May",
-  "Jun",
-  "Jul",
-  "Aug",
-  "Sep",
-  "Oct",
-  "Nov",
-  "Dec",
-] as const;
-
 const INITIAL_SORT_REFERENCE = new Date("1970-01-01T00:00:00.000Z");
-
-function pad(value: number): string {
-  return value.toString().padStart(2, "0");
-}
-
-function slugify(label: string): string {
-  return label
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/(^-|-$)/g, "");
-}
-
-function getDeadlineDate(deadline: ConferenceDeadline): Date {
-  return new Date(
-    `${deadline.year}-${pad(deadline.month)}-${pad(deadline.day)}T${pad(deadline.hour)}:${pad(deadline.minute)}:00${deadline.offset}`,
-  );
-}
-
-function deadlineDateFor(conf: Conference): Date | null {
-  if (!conf.deadline || conf.isRolling) return null;
-  return getDeadlineDate(conf.deadline);
-}
-
-function formatDeadlineLabel(deadline: ConferenceDeadline): string {
-  const timezone =
-    deadline.offset === "-12:00"
-      ? "AoE"
-      : deadline.offset === "+00:00"
-        ? "UTC"
-        : `UTC${deadline.offset}`;
-  return `${MONTH_LABELS[deadline.month - 1]} ${deadline.day}, ${deadline.year}, ${pad(deadline.hour)}:${pad(deadline.minute)} (${timezone})`;
-}
-
-function formatCountdown(target: Date, now: Date, estimated = false): string {
-  const diff = target.getTime() - now.getTime();
-  if (diff <= 0) {
-    return estimated ? "Estimate passed" : "Closed";
-  }
-
-  const totalSeconds = Math.floor(diff / 1000);
-  const days = Math.floor(totalSeconds / (24 * 60 * 60));
-  const hours = Math.floor((totalSeconds % (24 * 60 * 60)) / (60 * 60));
-  const minutes = Math.floor((totalSeconds % (60 * 60)) / 60);
-  const seconds = totalSeconds % 60;
-
-  if (days > 0) {
-    return `${days}d ${hours}h ${minutes}m`;
-  }
-  if (hours > 0) {
-    return `${hours}h ${minutes}m ${seconds}s`;
-  }
-
-  return `${minutes}m ${seconds}s`;
-}
-
-function formatAcceptanceRate(rate: number): string {
-  return `${new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 }).format(rate)}%`;
-}
-
-function submissionCountFor(conf: Conference): number | undefined {
-  return conf.acceptanceRate?.submissionCount ?? conf.acceptanceRate?.submissions;
-}
-
-function formatSubmissionCount(count: number): string {
-  return new Intl.NumberFormat("en-US").format(count);
-}
 
 function deadlineRank(date: Date | null, now: Date): number {
   if (!date) return 2;
@@ -273,14 +184,6 @@ function SortIndicator({
       />
     </svg>
   );
-}
-
-function getLocationHref(location?: string, override?: string): string | undefined {
-  if (override) return override;
-  if (!location) return undefined;
-  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-    location,
-  )}`;
 }
 
 function resolveAreaOrder(grouped: Grouped): string[] {
@@ -596,7 +499,7 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-slate-100 pb-16">
-      <header className="border-b border-slate-200 bg-white/90 backdrop-blur">
+      <header className="hidden wide:block border-b border-slate-200 bg-white/90 backdrop-blur">
         <div className="mx-auto flex max-w-7xl flex-col gap-6 px-6 py-10 md:flex-row md:items-center md:justify-between">
           <div>
             <h1 className="text-3xl font-semibold text-slate-900 md:text-4xl">
@@ -685,9 +588,19 @@ export default function Home() {
         </div>
       </header>
 
-      <main className="mx-auto mt-10 flex max-w-7xl flex-col gap-12 px-6">
+      <main className="mx-auto flex max-w-7xl flex-col gap-6 wide:mt-10 wide:gap-12 wide:px-6">
+        <MobileVenues
+          now={now}
+          sections={viewMode === "combined"
+            ? [{ area: "", venues: combinedRows.map(({ conf }) => conf) }]
+            : areaKeys.map((area) => ({ area, venues: sortedByArea[area] }))}
+          viewMode={viewMode}
+          onViewChange={handleViewChange}
+          sort={sort}
+          onSortChange={setSort}
+        />
         {viewMode === "combined" ? (
-          <section className="space-y-4">
+          <section className="hidden space-y-4 wide:block">
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
                 <h2 className="text-2xl font-semibold text-slate-900">
@@ -837,7 +750,7 @@ export default function Home() {
             <section
               key={area}
               id={slugify(area)}
-              className="space-y-4 scroll-mt-28"
+              className="hidden space-y-4 scroll-mt-28 wide:block"
             >
               <div className="flex flex-wrap items-end justify-between gap-3">
                 <div>
@@ -969,7 +882,7 @@ export default function Home() {
           ))
         )}
 
-        <section className="rounded-2xl border border-emerald-200 bg-emerald-50/80 p-6 text-sm leading-relaxed text-emerald-900">
+        <section className="max-wide:mx-4 max-wide:p-4 rounded-2xl border border-emerald-200 bg-emerald-50/80 p-6 text-sm leading-relaxed text-emerald-900">
           <h3 className="text-base font-semibold text-emerald-900">
             Disclaimer
           </h3>
@@ -985,7 +898,7 @@ export default function Home() {
         <button
           type="button"
           onClick={handleScrollToTop}
-          className="fixed bottom-8 right-8 inline-flex h-14 w-14 items-center justify-center rounded-full border border-slate-200 bg-white text-2xl text-slate-600 shadow-lg transition hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-400"
+          className="fixed bottom-8 right-8 max-wide:bottom-[max(1rem,env(safe-area-inset-bottom))] max-wide:right-4 max-wide:size-11 inline-flex h-14 w-14 items-center justify-center rounded-full border border-slate-200 bg-white text-2xl text-slate-600 shadow-lg transition hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-400"
           aria-label="Go to top"
         >
           <span className="leading-none" aria-hidden="true">
