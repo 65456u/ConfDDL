@@ -246,8 +246,8 @@ export const conferences: Conference[] = [
     name: "Conference on Uncertainty in Artificial Intelligence",
     acronym: "UAI",
     area: "Artificial Intelligence",
-    location: "TBD",
-    website: "https://www.auai.org/",
+    location: "Toronto, Canada",
+    website: "https://www.auai.org/uai2027/",
     deadline: {
       year: 2027,
       month: 2,
@@ -257,7 +257,7 @@ export const conferences: Conference[] = [
       offset: "-12:00",
       estimated: true,
     },
-    note: "UAI 2027 venue and CFP pending; estimate uses UAI 2026's Feb 25, 2026 paper-submission deadline.",
+    note: "UAI 2027 is Aug 16–20 in Toronto. Paper deadline unconfirmed; estimate uses UAI 2026's Feb 25, 2026 paper-submission deadline.",
   },
   {
     id: "aamas",
@@ -553,7 +553,7 @@ export const conferences: Conference[] = [
       submissionCountScope: "reviewed research papers",
     },
     location: "Hong Kong",
-    website: "https://www.acmmm.org/",
+    website: "https://2027.acmmm.org/",
     deadline: {
       year: 2027,
       month: 4,
@@ -563,7 +563,7 @@ export const conferences: Conference[] = [
       offset: "-12:00",
       estimated: true,
     },
-    note: "ACM MM 2027 will be in Hong Kong; CFP pending. Estimate uses the ACM MM 2026 regular-paper deadline (Apr 1, 2026; abstract due Mar 25, 2026).",
+    note: "ACM MM 2027 is Nov 8–12 at AsiaWorld-Expo in Hong Kong. Paper deadline unconfirmed. Estimate uses the ACM MM 2026 regular-paper deadline (Apr 1, 2026; abstract due Mar 25, 2026).",
   },
   {
     id: "siggraph",
