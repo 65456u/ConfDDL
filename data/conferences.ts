@@ -106,6 +106,7 @@ export const conferences: Conference[] = [
     },
     location: "Rio de Janeiro, Brazil",
     website: "https://icml.cc/Conferences/2027/Dates",
+    submissionLink: "https://icml.cc/Conferences/2027/CallForPapers",
     deadline: {
       year: 2027,
       month: 1,
@@ -114,7 +115,7 @@ export const conferences: Conference[] = [
       minute: 59,
       offset: "-12:00",
     },
-    note: "ICML 2027: abstract due Jan 14 and full paper due Jan 22, 2027 (AoE). The conference is Jul 31–Aug 6 at Riocentro in Rio de Janeiro.",
+    note: "ICML 2027: abstract due Jan 14 and paper with supplements due Jan 22, 2027 (AoE). Pay the submission fee or obtain a waiver by Jan 28 (AoE). The conference is Jul 31–Aug 6 at Riocentro in Rio de Janeiro.",
   },
   {
     id: "iclr",
@@ -239,7 +240,7 @@ export const conferences: Conference[] = [
       minute: 59,
       offset: "-12:00",
     },
-    note: "IJCAI-27 main track: abstract due Jan 4 and full paper due Jan 11, 2027 (AoE). The conference is Aug 7–13 in Kyoto, followed by a satellite event Aug 15–17 in Hengqin.",
+    note: "IJCAI-27 main track: abstract due Jan 4 and full paper due Jan 11, 2027 (AoE). Special tracks have separate camera-ready dates. The conference is Aug 7–13 in Kyoto, followed by a satellite event Aug 15–17 in Hengqin.",
   },
   {
     id: "uai",
@@ -248,16 +249,16 @@ export const conferences: Conference[] = [
     area: "Artificial Intelligence",
     location: "Toronto, Canada",
     website: "https://www.auai.org/uai2027/",
+    submissionLink: "https://www.auai.org/uai2027/call_for_papers",
     deadline: {
       year: 2027,
       month: 2,
-      day: 25,
+      day: 26,
       hour: 23,
       minute: 59,
       offset: "-12:00",
-      estimated: true,
     },
-    note: "UAI 2027 is Aug 16–20 in Toronto. Paper deadline unconfirmed; estimate uses UAI 2026's Feb 25, 2026 paper-submission deadline.",
+    note: "UAI 2027 papers and supplements are due Feb 26 at 23:59 AoE. The author list and order are final at submission. Nominate a reciprocal reviewer or request an exemption. The conference is Aug 16–20 in Toronto.",
   },
   {
     id: "aamas",
@@ -311,7 +312,7 @@ export const conferences: Conference[] = [
       minute: 59,
       offset: "-12:00",
     },
-    note: "CVPR 2027: paper registration due Nov 10 and full paper due Nov 16, 2026 (AoE); supplementary material due Nov 23. Workshops/tutorials are Jun 20–21 and main sessions Jun 22–25 in Seattle.",
+    note: "CVPR 2027: paper enrollment and all author profiles due Nov 10 and full paper due Nov 16, 2026 (AoE); supplementary material due Nov 23. Workshops/tutorials are Jun 20–21 and main sessions Jun 22–24 in Seattle.",
   },
   {
     id: "iccv",
@@ -329,7 +330,7 @@ export const conferences: Conference[] = [
     },
     location: "Hong Kong",
     website: "https://iccv.thecvf.com/Conferences/2027",
-    note: "ICCV 2027 will be held Oct 2–8 in Hong Kong; the CFP and paper deadline have not been announced.",
+    note: "ICCV 2027 in Hong Kong lists workshops and tutorials Oct 3–4 and main sessions Oct 5–7. The venue description lists Oct 2–8. The main paper deadline is unannounced.",
   },
   {
     id: "eccv",
@@ -418,7 +419,8 @@ export const conferences: Conference[] = [
     acronym: "TACL",
     area: "Natural Language Processing",
     website: "https://transacl.org/",
-    note: "Journal with rolling submissions.",
+    submissionLink: "https://transacl.org/index.php/tacl/about/submissions",
+    note: "TACL accepts submissions year-round in monthly batches. The cutoff is the first day of each month at 23:59 Honolulu time (UTC−10). All authors must provide an ORCID.",
     isRolling: true,
   },
   {
