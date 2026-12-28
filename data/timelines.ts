@@ -20,6 +20,8 @@ export const timelines: Partial<Record<string, Schedule>> = {
       ["2027-01-25", "Submissions open · 23:59 AoE"],
       ["2027-04-23", "Reviews released · 23:59 AoE"],
       ["2027-04-23", "Author response and discussion · ends 23:59 AoE", "2027-05-07"],
+      ["2027-04-23", "Authors, reviewers and area chairs discuss papers · AoE", "2027-04-30"],
+      ["2027-05-01", "Reviewers and area chairs discuss papers with senior area chairs · AoE", "2027-05-07"],
       ["2027-06-01", "Author notification · 23:59 AoE"],
       ["2027-07-08", "Camera-ready due · 23:59 AoE"],
       ["2027-08-16", "Tutorials"],
@@ -32,38 +34,55 @@ export const timelines: Partial<Record<string, Schedule>> = {
       ["2027-11-08", "Conference", "2027-11-12"],
     ],
   },
+  neurips: {
+    source: "https://blog.neurips.cc/2026/12/15/our-continued-support-for-openreview/",
+    pending: "OpenReview fee payment details (expected before the 2027 call for papers)",
+  },
   icml: {
+    // https://icml.cc/Conferences/2027/CallForWorkshops
+    // https://icml.cc/Conferences/2027/CallForPositionPapers
     // Fees and author list: https://icml.cc/Conferences/2027/CallForPapers
     // Final materials: https://icml.cc/Conferences/2027/AuthorInstructions
     // https://icml.cc/Conferences/2027/ReciprocalReviewingAndSubmissionQuotas
     // https://icml.cc/Conferences/2027/ReviewerInstructions
     source: "https://icml.cc/Conferences/2027/Dates",
-    submission: "Paper and supplementary material",
+    submission: "Main and position papers with supplementary material",
     events: [
       ["2026-12-31", "Suggested OpenReview account creation · AoE"],
+      ["2027-01-04", "Workshop applications open"],
       ["2027-01-08", "Submissions open"],
-      ["2027-01-14", "Abstract due · AoE"],
+      ["2027-01-14", "Full title and abstract due · AoE"],
       ["2027-01-14", "Complete author list due · AoE"],
       ["2027-01-14", "Nominate a reciprocal reviewer unless exempt · AoE"],
+      ["2027-01-14", "Submission quotas checked at abstract registration · AoE"],
+      ["2027-01-22", "Withdraw excess submissions before the paper deadline · AoE"],
+      ["2027-01-22", "Fee waiver and discount requests open after the paper deadline · AoE"],
       ["2027-01-28", "Submission fee due unless waived · $20 standard, $10 discounted · AoE"],
+      ["2027-01-29", "Workshop applications due · AoE"],
       ["2027-02-05", "Reviewer bidding · tentative · AoE", "2027-02-11"],
       ["2027-02-23", "First-stage rejection notices by this date"],
       ["2027-02-24", "Review period · tentative · AoE", "2027-03-16"],
+      ["2027-02-26", "Workshop notifications"],
       ["2027-03-16", "Reviews due · tentative · AoE"],
       ["2027-04-07", "Reviewer–author discussion · tentative · AoE", "2027-04-13"],
       ["2027-04-14", "Reviewer–area chair discussion · tentative · AoE", "2027-04-22"],
+      ["2027-04-30", "Workshop contributions · Suggested submission date · AoE"],
       ["2027-05-03", "Final decisions"],
       ["2027-05-11", "Presentation questionnaire due · 23:59 AoE"],
-      ["2027-05-28", "Camera-ready paper and lay summary due · 23:59 AoE"],
-      ["2027-05-28", "Registration and consent forms required for camera-ready · 23:59 AoE"],
+      ["2027-05-28", "Camera-ready paper due · 23:59 AoE"],
+      ["2027-05-28", "Registration required for camera-ready · 23:59 AoE"],
+      ["2027-05-28", "Lay summary due · 23:59 AoE"],
+      ["2027-05-28", "Consent forms due · 23:59 AoE"],
+      ["2027-06-01", "Workshop paper decisions due · AoE"],
       ["2027-07-31", "Expo"],
       ["2027-08-01", "Tutorials"],
       ["2027-08-02", "Main conference", "2027-08-04"],
       ["2027-08-05", "Workshops", "2027-08-06"],
     ],
-    pending: "Workshop and tutorial call dates",
+    pending: "Tutorial nominations, tutorial proposals, socials and mentoring dates",
   },
   acl: {
+    // https://2027.aclweb.org/calls/tutorials/
     // January cycle: https://aclrollingreview.org/dates and https://aclrollingreview.org/authors
     submission: "ARR paper and final author list",
     source: "https://2027.aclweb.org/calls/main/",
@@ -75,37 +94,71 @@ export const timelines: Partial<Record<string, Schedule>> = {
       ["2027-01-11", "Latest date for co-author OpenReview profiles and ORCIDs · AoE"],
       ["2027-02-06", "ARR reviews due"],
       ["2027-02-14", "Author response · AoE", "2027-02-18"],
+      ["2027-02-17", "Tutorial proposals due · 23:59 AoE"],
       ["2027-03-09", "Reviews and meta-reviews released"],
       ["2027-03-12", "January ARR cycle ends"],
       ["2027-03-15", "Commitment due · AoE"],
+      ["2027-04-07", "Tutorial decisions"],
+      ["2027-04-07", "Tutorial venue assignments"],
+      ["2027-04-21", "Final tutorial abstracts due · 23:59 AoE"],
+      ["2027-04-21", "Tutorial website links due · 23:59 AoE"],
       ["2027-05-07", "Acceptance notification"],
       ["2027-05-21", "Withdrawal deadline · AoE"],
       ["2027-05-21", "Camera-ready deadline · AoE"],
+      ["2027-07-14", "Tutorial teaching materials due · 23:59 AoE"],
       ["2027-08-17", "Tutorials"],
       ["2027-08-18", "Co-located workshops and conferences", "2027-08-19"],
       ["2027-08-20", "Main conference", "2027-08-22"],
     ],
   },
+  emnlp: {
+    submission: "ARR paper submission",
+    pending: "Tutorial abstracts and website links tentatively due in June 2027, teaching materials in September. Conference planned for early November. Exact dates and ARR cycle",
+    events: [
+      ["2027-02-17", "Tutorial proposals due · 23:59 AoE"],
+      ["2027-04-07", "Tutorial decisions"],
+      ["2027-04-07", "Tutorial venue assignments"],
+    ],
+  },
   kdd: {
+    // https://kdd2027.kdd.org/call-for-workshop-proposals/
+    // https://kdd2027.kdd.org/applied-data-science-ads-track-call-for-papers/
+    // https://kdd2027.kdd.org/datasets-and-benchmarks-track-call-for-papers/
+    // https://kdd2027.kdd.org/ai4sciences-track-call-for-papers/
     // Research, Applied Data Science, Datasets and Benchmarks, and AI for Sciences share both cycles.
     // https://kdd2027.kdd.org/call-for-undergraduate-consortium/
     // https://kdd2027.kdd.org/call-for-artifact-badging/
     submission: "Cycle 2 · Paper for all four main tracks",
     events: [
       ["2026-07-19", "Cycle 1 · Abstract due · AoE"],
+      ["2026-07-19", "Cycle 1 · Final author list and order due · AoE"],
       ["2026-07-26", "Cycle 1 · Paper due · AoE"],
+      ["2026-07-26", "Cycle 1 · Nominate a co-author to review in the submission form · AoE"],
       ["2026-09-29", "Cycle 1 · Rebuttal · AoE", "2026-10-13"],
       ["2026-11-14", "Cycle 1 · Notification"],
       ["2027-01-04", "Cycle 1 · Artifacts for badging due · AoE"],
       ["2027-01-18", "Cycle 2 · Abstract due · AoE"],
+      ["2027-01-18", "Cycle 2 · Final author list and order due · AoE"],
+      ["2027-01-25", "Cycle 2 · Nominate a co-author to review in the submission form · AoE"],
+      ["2027-01-25", "Cycle 2 · Datasets and Benchmarks code and data available for review · AoE"],
+      ["2027-02-01", "Workshop proposals due · 23:59 AoE"],
+      ["2027-02-26", "Workshop notifications · 23:59 AoE"],
       ["2027-03-22", "Cycle 2 · Rebuttal · AoE", "2027-04-04"],
+      ["2027-04-01", "Workshop websites due · 23:59 AoE"],
+      ["2027-04-01", "Workshop calls for papers due · 23:59 AoE"],
+      ["2027-04-22", "Workshop papers · Suggested submission date · 23:59 AoE"],
       ["2027-04-25", "Undergraduate consortium submissions due · AoE"],
       ["2027-05-03", "Cycle 2 · Notification"],
       ["2027-05-17", "Cycle 2 · Camera-ready due · AoE"],
       ["2027-05-17", "Cycle 2 · Artifacts for badging due · AoE"],
+      ["2027-05-21", "Workshop summaries · Camera-ready due · 23:59 AoE"],
+      ["2027-05-27", "Workshop papers · Suggested notification date · 23:59 AoE"],
       ["2027-06-04", "Undergraduate consortium decisions"],
+      ["2027-06-14", "Workshop programs online · 23:59 AoE"],
+      ["2027-06-14", "Workshop materials online · 23:59 AoE"],
       ["2027-08-01", "Conference", "2027-08-05"],
       ["2027-08-01", "Undergraduate consortium", "2027-08-05"],
+      ["2027-08-01", "Workshops", "2027-08-02"],
     ],
   },
   sigir: {
@@ -200,18 +253,36 @@ export const timelines: Partial<Record<string, Schedule>> = {
     ],
   },
   siggraph: {
-    submission: "Paper and optional supplements or matching checksums",
+    // https://s2027.siggraph.org/technical-papers-submissions-faq/
+    // https://s2027.siggraph.org/technical-papers-reviewer-instructions-ethics/
+    submission: "Paper, representative image and any supplements, or their checksums",
     events: [
       ["2026-12-14", "General cutoff for required prior work comparisons"],
       ["2027-01-21", "Submission form with title, abstract and topics · 22:00 UTC"],
       ["2027-01-21", "Complete co-author list locked · 22:00 UTC"],
+      ["2027-01-28", "Corresponding author contacts, title and paper length due · 22:00 UTC"],
       ["2027-01-29", "Final uploads matching submitted checksums · 22:00 UTC"],
       ["2027-01-29", "Conflicts and expertise for each author · 22:00 UTC"],
       ["2027-01-29", "Review commitment from each author per paper · 22:00 UTC"],
+      ["2027-03-05", "Completed reviews due · 22:00 UTC"],
+      ["2027-03-08", "Reviews and scores available"],
+      ["2027-03-08", "Author rebuttal · ends 22:00 UTC", "2027-03-15"],
+      ["2027-04-05", "Decisions announced"],
+      ["2027-04-19", "Requests to defer presentations to SIGGRAPH Asia due · 22:00 UTC"],
+      ["2027-04-30", "Presentation deferral decisions by this date"],
+      ["2027-05-04", "Revised paper due for final review · 22:00 UTC"],
+      ["2027-05-11", "Final version due · 22:00 UTC"],
+      ["2027-06-18", "Pre-recorded Papers Fast Forward video due · 22:00 UTC"],
+      ["2027-07-01", "Promised code and data due in the linked repository"],
+      ["2027-07-23", "Conference Papers proceedings published"],
+      ["2027-07-23", "Technical Papers issue of TOG published"],
       ["2027-08-08", "Conference", "2027-08-12"],
+      ["2027-08-08", "Papers Fast Forward session"],
     ],
   },
   cvpr: {
+    // https://cvpr.thecvf.com/Conferences/2027/Pricing2
+    // https://cvpr.thecvf.com/Conferences/2027/ExpoSchedule
     // https://cvpr.thecvf.com/Conferences/2027/AuthorGuidelines
     // https://cvpr.thecvf.com/Conferences/2027/CallForTutorials
     // https://cvpr.thecvf.com/Conferences/2027/CallForWorkshops
@@ -219,9 +290,11 @@ export const timelines: Partial<Record<string, Schedule>> = {
     source: "https://cvpr.thecvf.com/Conferences/2027/Dates",
     submission: "Paper and final author order",
     events: [
+      ["2026-09-15", "Work posted after this date generally counts as contemporaneous"],
       ["2026-11-04", "Workshop proposals due · AoE"],
       ["2026-11-10", "Paper enrollment, title and abstract due · AoE"],
       ["2026-11-10", "Author list, OpenReview profiles and enrollment forms due · AoE"],
+      ["2026-11-16", "Dual submission restrictions", "2027-02-22"],
       ["2026-11-23", "Supplementary material due · AoE"],
       ["2026-11-30", "Area chairs suggest reviewers and flag potential desk rejections", "2026-12-07"],
       ["2026-12-07", "Area chairs may verify desk rejections", "2027-01-08"],
@@ -251,12 +324,16 @@ export const timelines: Partial<Record<string, Schedule>> = {
       ["2027-04-12", "AI art notifications"],
       ["2027-04-23", "Workshops · Archival camera-ready papers due · AoE"],
       ["2027-05-07", "Workshops · Program guide abstracts due · AoE"],
-      ["2027-05-08", "Early registration ends · 06:59 UTC"],
+      ["2027-05-08", "Early registration ends · 06:59 UTC (May 7, 23:59 PDT)"],
+      ["2027-05-08", "Standard registration begins"],
+      ["2027-05-15", "Refund requests before 23:59 PT · USD 65 cancellation fee"],
       ["2027-05-20", "Workshops · Poster board requests due · AoE"],
       ["2027-05-20", "Workshops · Special room requests due · AoE"],
       ["2027-06-20", "Workshops and tutorials", "2027-06-21"],
       ["2027-06-22", "Main conference", "2027-06-24"],
       ["2027-06-22", "Art gallery exhibition", "2027-06-24"],
+      ["2027-06-22", "Exhibits · 10:00–18:30 local time", "2027-06-23"],
+      ["2027-06-24", "Exhibits · 10:00–15:00 local time"],
     ],
   },
   jmlr: {
@@ -311,6 +388,7 @@ export const timelines: Partial<Record<string, Schedule>> = {
     ],
   },
   iclr: {
+    // https://iclr.cc/FAQ/CancellationPolicy
     // https://iclr.cc/Conferences/2027/CallForWorkshops
     // https://iclr.cc/Conferences/2027/CallForBlogPosts
     // https://iclr.cc/Conferences/2027/AuthorGuidelines
@@ -325,7 +403,8 @@ export const timelines: Partial<Record<string, Schedule>> = {
       ["2026-11-06", "Sponsor portal opens · 21:00 UTC"],
       ["2026-11-19", "Private reviewer–area chair discussion and meta-reviewing · AoE", "2026-12-16"],
       ["2026-12-07", "Workshop notifications"],
-      ["2026-12-07", "Blog post abstract and submission due · 23:59 AoE"],
+      ["2026-12-07", "Blog post abstract due · 23:59 AoE"],
+      ["2026-12-07", "Blog post submission due · 23:59 AoE"],
       ["2026-12-16", "Final decisions · AoE"],
       ["2026-12-23", "Careers site opens · 05:00 PST"],
       ["2026-12-23", "Registration opens · 10:00 PST"],
@@ -334,45 +413,79 @@ export const timelines: Partial<Record<string, Schedule>> = {
       ["2027-02-26", "Accepted workshop papers public on OpenReview and imported · 23:59 AoE"],
       ["2027-03-01", "Blog post notifications"],
       ["2027-03-15", "Blog post camera-ready merge"],
+      ["2027-03-17", "Visa delays or denial · Apply for a visa before this date and request a refund with documentation within a week after the meeting"],
       ["2027-03-26", "Workshop opening and closing times due · 23:59 AoE"],
+      ["2027-04-05", "Cancel before this date for a standard full refund"],
       ["2027-04-14", "Final workshop schedules due · 23:59 AoE"],
       ["2027-04-19", "Sponsor applications close · 10:55 PDT"],
       ["2027-04-19", "Sponsor insurance due · 10:56 PDT"],
       ["2027-04-23", "Careers posting deadline · 14:00 PDT"],
-      ["2027-04-26", "Conference", "2027-04-30"],
+      ["2027-04-26", "Main conference", "2027-04-28"],
+      ["2027-04-29", "Workshops", "2027-04-30"],
       ["2027-05-26", "Careers site closes · 00:00 PDT"],
     ],
     submission: "Paper and final author order",
     pending: "Camera-ready deadline (instructions expected in mid-February)",
   },
   aistats: {
+    // https://virtual.aistats.org/Conferences/2027/CallForPapers
+    // https://virtual.aistats.org/Conferences/2027/ReviewerGuidelines
+    // https://virtual.aistats.org/Conferences/2027/ACGuidelines
+    // https://virtual.aistats.org/Conferences/2027/SACGuidelines
+    // https://virtual.aistats.org/Conferences/2027/PreliminaryMRGuidelines
     // Updated dates supersede the main CFP. See the track and rebuttal pages.
     // https://virtual.aistats.org/Conferences/2027/CallForWorkshops
     // https://virtual.aistats.org/Conferences/2027/RebuttalGuidelines
     // https://virtual.aistats.org/Conferences/2027/CallForJournalTrack
-    pending: "Camera-ready deadline",
+    pending: "Workshop decisions expected in mid-December 2026. Suggested workshop submissions in late January and notifications in early March 2027. Main camera-ready deadline",
     submission: "Paper and supplementary material",
     events: [
+      ["2026-09-15", "Submissions open"],
       ["2026-09-29", "Abstract due · AoE"],
+      ["2026-09-29", "Final author list and OpenReview profiles due · AoE"],
+      ["2026-09-29", "Senior area chair bidding · AoE", "2026-10-06"],
+      ["2026-10-06", "Nominate a reciprocal reviewer in the submission form unless exempt · AoE"],
+      ["2026-10-07", "Area chair bidding · AoE", "2026-10-12"],
+      ["2026-10-07", "Reviewer bidding · AoE", "2026-10-13"],
+      ["2026-10-12", "Initial reviewer assignments · AoE"],
       ["2026-10-15", "Review period · ends 23:59 AoE", "2026-11-05"],
       ["2026-11-06", "Workshop proposals due · extended to 22:59 CET (21:59 UTC)"],
+      ["2026-11-06", "Check and request emergency reviews · AoE", "2026-11-13"],
+      ["2026-11-08", "AI reviews available to area chairs · AoE"],
+      ["2026-11-08", "Initial meta-review period · AoE", "2026-11-13"],
+      ["2026-11-15", "Preliminary meta-reviews due · AoE"],
       ["2026-11-16", "Human reviews released · AoE"],
       ["2026-11-16", "AI review released · AoE"],
       ["2026-11-16", "Preliminary meta-review released · AoE"],
-      ["2026-11-16", "Rebuttal opens · AoE"],
+      ["2026-11-16", "Author rebuttal · Extended to end of day AoE", "2026-11-24"],
+      ["2026-11-20", "Late reviews due · AoE"],
       ["2026-11-24", "Responses visible to reviewers · end of day AoE"],
       ["2026-11-24", "Author–reviewer discussion · AoE", "2026-12-03"],
+      ["2026-12-04", "Reviewer and area chair discussion · Approximate end · AoE", "2026-12-15"],
+      ["2026-12-16", "Final meta-reviews due · Extended · AoE"],
+      ["2026-12-16", "Area chair and senior area chair discussion · Approximate end · AoE", "2026-12-22"],
+      ["2027-01-05", "Senior area chairs make initial decisions · Approximate · AoE"],
+      ["2027-01-06", "Senior area chair and program chair discussion · AoE", "2027-01-19"],
       ["2027-01-18", "Journal-to-conference requests due · AoE"],
       ["2027-01-20", "Paper decisions released · AoE"],
       ["2027-01-24", "Journal-to-conference decisions by this date · AoE"],
       ["2027-05-03", "Workshop day"],
       ["2027-05-03", "Conference", "2027-05-06"],
+      ["2027-05-04", "Main program", "2027-05-06"],
     ],
     source: "https://virtual.aistats.org/Conferences/2027/Dates",
   },
   aaai: {
+    // https://aaai.org/conference/aaai/aaai-27/paper-publication-and-conference-attendance/
+    // https://aaai.org/conference/aaai/aaai-27/tutorial-and-lab-forum-call-for-proposal/
+    // https://aaai.org/conference/aaai/aaai-27/aaai-27-call-for-community-activities/
+    // https://aaai.org/conference/aaai/aaai-27/new-faculty-highlights-call-for-proposals/
+    // https://aaai.org/conference/aaai/aaai-27/student-scholar-volunteer-program/
+    // https://aaai.org/conference/aaai/aaai-27/aaai-27-program-overview/
+    // https://aaai.org/conference/aaai/aaai-27/aia-call/
+    // https://aaai.org/conference/aaai/aaai-27/aaai-27-registration/
     // See the individual calls, registration and program linked from the AAAI-27 homepage.
-    // The main camera-ready date has ambiguous strikethrough markup. Demo notification dates conflict.
+    // The demo call gives conflicting notification dates (Nov 6 and Nov 13).
     source: "https://aaai.org/conference/aaai/aaai-27/",
     submission: "Main track and AI for Social Impact · Paper",
     events: [
@@ -381,13 +494,14 @@ export const timelines: Partial<Record<string, Schedule>> = {
       ["2026-07-21", "Main track and AI for Social Impact · Abstract due · AoE"],
       ["2026-07-31", "Main track and AI for Social Impact · Supplementary material and code due · AoE"],
       ["2026-08-03", "Workshop proposals open"],
-      ["2026-08-14", "AI Alignment · Abstract due"],
-      ["2026-08-21", "AI Alignment · Paper due"],
-      ["2026-08-24", "AI Alignment · Supplements and code due"],
+      ["2026-08-14", "AI Alignment · Abstract due · 23:59 AoE"],
+      ["2026-08-21", "AI Alignment · Paper due · 23:59 AoE"],
+      ["2026-08-24", "AI Alignment · Supplements and code due · 23:59 AoE"],
       ["2026-08-28", "Workshop proposals due · AoE"],
       ["2026-09-18", "Demos · OpenReview registration recommended before this date"],
       ["2026-09-18", "Demo submissions due · 23:59 AoE"],
       ["2026-09-18", "New Faculty Highlights applications due · AoE"],
+      ["2026-09-22", "Tutorial and lab proposals due · AoE"],
       ["2026-09-23", "Senior Member talks and papers due · 23:59 AoE"],
       ["2026-09-24", "Main track · Phase 1 rejection notices"],
       ["2026-09-25", "Workshop proposal decisions"],
@@ -395,11 +509,14 @@ export const timelines: Partial<Record<string, Schedule>> = {
       ["2026-10-02", "Workshop calls for papers due · AoE"],
       ["2026-10-05", "Undergraduate consortium applications due"],
       ["2026-10-13", "Doctoral consortium applications due · AoE"],
+      ["2026-10-15", "Tutorial and lab proposal decisions"],
       ["2026-10-16", "Bridge proposals due · AoE"],
       ["2026-10-23", "Bridge proposal decisions"],
       ["2026-10-24", "Main track and AI for Social Impact · Author feedback · AoE", "2026-10-31"],
       ["2026-10-27", "AI Alignment · Author feedback", "2026-11-02"],
       ["2026-10-30", "Journal track submissions due"],
+      ["2026-10-30", "Tutorial and lab descriptions due · AoE"],
+      ["2026-10-30", "Tutorial and lab speaker biographies due · AoE"],
       ["2026-11-01", "Bridge calls for participation due · AoE"],
       ["2026-11-06", "New Faculty Highlights decisions"],
       ["2026-11-09", "Undergraduate consortium decisions"],
@@ -410,18 +527,26 @@ export const timelines: Partial<Record<string, Schedule>> = {
       ["2026-11-20", "Workshops · Suggested paper deadline (varies by workshop)"],
       ["2026-11-20", "Demos · Camera-ready due"],
       ["2026-11-20", "New Faculty Highlights · Camera-ready due · AoE"],
+      ["2026-11-20", "Community activity proposals due · AoE"],
       ["2026-11-23", "Doctoral consortium funding decisions"],
+      ["2026-11-28", "Community activity decisions"],
       ["2026-11-30", "Main track and AI for Social Impact · Final decisions"],
       ["2026-11-30", "AI Alignment · Final decisions"],
+      ["2026-11-30", "New Faculty Highlights · Talk title and abstract due · AoE"],
+      ["2026-11-30", "New Faculty Highlights · Speaker biography and photo due · AoE"],
+      ["2026-11-30", "Student scholar volunteer applications open · 00:01 Eastern"],
       ["2026-12-01", "Bridge participant submissions due · AoE"],
       ["2026-12-02", "Workshops · Suggested notification date (varies by workshop)"],
+      ["2026-12-04", "Student scholar volunteer applications close · 23:59 Eastern"],
       ["2026-12-05", "Doctoral consortium · Final thesis summary due · AoE"],
+      ["2026-12-05", "Tutorial and lab websites and course materials due · AoE"],
       ["2026-12-11", "Student abstracts · Camera-ready due (extended) · AoE"],
       ["2026-12-13", "Bridge participant notifications"],
       ["2026-12-14", "AI for Social Impact · Camera-ready due · AoE"],
       ["2026-12-14", "AI Alignment · Camera-ready due"],
       ["2026-12-14", "Undergraduate consortium · Camera-ready due"],
       ["2026-12-14", "New Faculty Highlights · Video links due (tentative) · AoE"],
+      ["2026-12-14", "Main track · Camera-ready due · AoE"],
       ["2026-12-15", "Early registration deadline · 23:59 Eastern"],
       ["2026-12-18", "Journal track · Camera-ready due (extended)"],
       ["2026-12-30", "Senior Member · Camera-ready due · 23:59 AoE"],
@@ -434,11 +559,19 @@ export const timelines: Partial<Record<string, Schedule>> = {
       ["2027-02-16", "Doctoral consortium", "2027-02-17"],
       ["2027-02-16", "Undergraduate consortium", "2027-02-17"],
       ["2027-02-16", "Tutorials and labs", "2027-02-17"],
+      ["2027-02-16", "Student reception"],
+      ["2027-02-17", "Opening reception"],
       ["2027-02-18", "Demonstrations", "2027-02-21"],
       ["2027-02-18", "New Faculty Highlights", "2027-02-21"],
       ["2027-02-18", "Senior Member presentations", "2027-02-21"],
       ["2027-02-18", "Main technical program", "2027-02-21"],
+      ["2027-02-18", "Community activities", "2027-02-21"],
+      ["2027-02-18", "IAAI program", "2027-02-20"],
+      ["2027-02-18", "Exhibits", "2027-02-21"],
+      ["2027-02-18", "Interactive industry sessions", "2027-02-21"],
       ["2027-02-19", "Student abstract program"],
+      ["2027-02-20", "AI job fair · 13:30–16:00 EST"],
+      ["2027-02-21", "EAAI program", "2027-02-23"],
       ["2027-02-22", "Workshops", "2027-02-23"],
       ["2027-02-23", "Registration desk · 08:00–12:00 EST"],
     ],
@@ -497,6 +630,9 @@ export const timelines: Partial<Record<string, Schedule>> = {
     ],
   },
   wsdm: {
+    // https://wsdm-conference.org/2027/sigir-travel-grant.html
+    // https://wsdm-conference.org/2027/cfworkshops.html
+    // https://wsdm-conference.org/2027/accepted-workshops.html
     // Individual calls are linked from the conference homepage.
     // https://wsdm-conference.org/2027/registration.html
     source: "https://wsdm-conference.org/2027/",
@@ -504,11 +640,14 @@ export const timelines: Partial<Record<string, Schedule>> = {
     pending: "Full paper and doctoral consortium camera-ready deadlines",
     events: [
       ["2026-08-17", "Full papers · Abstract due · AoE"],
+      ["2026-08-17", "Full papers · Author list locked · 23:59 AoE"],
       ["2026-10-06", "Tutorial proposals due · AoE"],
       ["2026-10-10", "Workshop proposals due · AoE"],
       ["2026-10-15", "Workshop notifications"],
       ["2026-10-15", "Demo papers due · AoE"],
       ["2026-10-20", "Cup proposals due · provisional"],
+      ["2026-10-25", "Workshop websites due · 23:59 AoE"],
+      ["2026-10-25", "Workshop calls for papers due · 23:59 AoE"],
       ["2026-10-27", "Cup notifications · provisional"],
       ["2026-10-27", "Cup preparation · provisional", "2026-11-15"],
       ["2026-10-30", "Industry Day proposals due · AoE"],
@@ -518,12 +657,18 @@ export const timelines: Partial<Record<string, Schedule>> = {
       ["2026-11-16", "WSDM Cup · provisional", "2027-02-05"],
       ["2026-11-17", "Short papers due · AoE"],
       ["2026-11-21", "Demo notifications"],
+      ["2026-11-21", "SIGIR travel grant application due · 23:59 AoE"],
+      ["2026-11-21", "SIGIR travel grant advisor support form due · 23:59 AoE"],
       ["2026-11-27", "Industry Day notifications"],
       ["2026-11-30", "WSDM Day submissions due · AoE"],
+      ["2026-11-30", "Latest workshop paper deadline · Organizers may set earlier dates · 23:59 AoE"],
       ["2026-12-02", "Doctoral consortium notifications"],
+      ["2026-12-04", "SIGIR travel grant decisions"],
       ["2026-12-10", "Industry Day abstracts · Camera-ready due · AoE"],
       ["2026-12-14", "Demos · Camera-ready due · AoE"],
-      ["2026-12-17", "Main and Findings author registration due · AoE"],
+      ["2026-12-17", "Main and Findings · At least one eligible author registration due · 23:59 AoE"],
+      ["2026-12-17", "Main and Findings registration · USD 150 to cover a second Main or Findings paper"],
+      ["2026-12-18", "Latest workshop paper notifications · Organizers may notify earlier · 23:59 AoE"],
       ["2026-12-19", "Short paper notifications · updated"],
       ["2026-12-20", "Workshops · Camera-ready due · AoE"],
       ["2026-12-21", "WSDM Day notifications"],
@@ -567,6 +712,7 @@ export const timelines: Partial<Record<string, Schedule>> = {
     ],
   },
   www: {
+    // https://www2027.thewebconf.org/
     // https://www2027.thewebconf.org/resource-submissions/
     // https://www2027.thewebconf.org/reviewer-guidelines/
     source: "https://www2027.thewebconf.org/important-dates/",
@@ -615,21 +761,74 @@ export const timelines: Partial<Record<string, Schedule>> = {
       ["2027-05-09", "Web4All · Doctoral consortium"],
       ["2027-05-10", "Web4All conference", "2027-05-11"],
       ["2027-05-10", "The Web Conference", "2027-05-14"],
+      ["2027-05-10", "Workshops", "2027-05-11"],
+      ["2027-05-10", "Tutorials", "2027-05-11"],
+      ["2027-05-12", "Main conference", "2027-05-14"],
     ],
   },
   iccv: {
+    // https://iccv.thecvf.com/Conferences/2027/CallForPapers
     // https://iccv.thecvf.com/Conferences/2027/CallForWorkshops
     // https://iccv.thecvf.com/Conferences/2027/CallForDemos
     source: "https://iccv.thecvf.com/Conferences/2027/Dates",
-    pending: "Main paper submission",
     events: [
+      ["2027-01-11", "Work first posted on or after this date generally counts as contemporaneous"],
+      ["2027-02-01", "Submission limit policy update expected by this date"],
       ["2027-02-17", "Workshop proposals due · AoE"],
+      ["2027-03-04", "Paper enrollment due · No extension · AoE"],
+      ["2027-03-11", "All co-authors need current OpenReview profiles · AoE"],
+      ["2027-03-11", "Authors commit to reviewing if invited · AoE"],
+      ["2027-03-11", "Dual submission restrictions · AoE", "2027-06-09"],
+      ["2027-03-18", "Supplementary material due · AoE"],
       ["2027-03-24", "Workshop proposal notifications"],
+      ["2027-05-05", "Reviews released · AoE"],
+      ["2027-05-05", "Rebuttal period · AoE", "2027-05-12"],
+      ["2027-06-09", "Final decisions · AoE"],
+      ["2027-07-09", "Camera-ready due · AoE"],
       ["2027-07-15", "Demo submissions due"],
       ["2027-08-15", "Demo notifications"],
-      ["2027-10-03", "Workshops and tutorials", "2027-10-04"],
+      ["2027-10-03", "Workshops", "2027-10-04"],
+      ["2027-10-03", "Tutorials", "2027-10-04"],
       ["2027-10-05", "Main conference", "2027-10-07"],
       ["2027-10-05", "Demos", "2027-10-07"],
+    ],
+    submission: "Paper submission · No extension",
+  },
+  eccv: {
+    // https://eccv.ecva.net/Conferences/2026
+    // https://eccv.ecva.net/Conferences/2026/CallForWorkshops
+    // https://eccv.ecva.net/Conferences/2026/CallForTutorials
+    // https://eccv.ecva.net/Conferences/2026/CallForDoctoralConsortium
+    // https://eccv.ecva.net/Conferences/2026/CallForArt
+    source: "https://eccv.ecva.net/Conferences/2026/Dates",
+    submission: "ECCV 2026 · Paper submission",
+    pending: "The 2026 doctoral consortium call left its event date open. ECCV 2028 submission dates",
+    events: [
+      ["2026-02-15", "Tutorial proposals due · AoE"],
+      ["2026-02-26", "Paper registration due · 22:00 UTC"],
+      ["2026-02-27", "Workshop proposals due · AoE"],
+      ["2026-03-06", "OpenReview profiles due · Extended to 23:00 CET"],
+      ["2026-03-06", "Author and reviewer enrollment due · Extended to 23:00 CET"],
+      ["2026-03-06", "Area chair and senior area chair enrollment due · Extended to 23:00 CET"],
+      ["2026-03-12", "Supplementary material due · 22:00 UTC"],
+      ["2026-03-13", "Dual submission restrictions", "2026-06-17"],
+      ["2026-04-12", "Workshop decisions · 20:00 UTC"],
+      ["2026-04-12", "Tutorial decisions · 20:00 UTC"],
+      ["2026-05-02", "Reviews released"],
+      ["2026-05-11", "Rebuttal due · 21:00 UTC"],
+      ["2026-06-14", "AI art submissions due · AoE"],
+      ["2026-06-17", "Final decisions"],
+      ["2026-06-17", "Registration opens · AoE"],
+      ["2026-06-19", "Careers site opens · 21:32 CEST"],
+      ["2026-06-24", "Doctoral consortium submissions due · CET as published"],
+      ["2026-06-29", "AI art decisions · AoE"],
+      ["2026-06-30", "Camera-ready due · Extended · AoE"],
+      ["2026-07-22", "Doctoral consortium decisions · CET as published"],
+      ["2026-09-08", "Workshops", "2026-09-09"],
+      ["2026-09-08", "Tutorials", "2026-09-09"],
+      ["2026-09-10", "Main conference", "2026-09-12"],
+      ["2026-09-10", "Expo", "2026-09-12"],
+      ["2026-09-10", "Art exhibition", "2026-09-12"],
     ],
   },
   colt: {
@@ -643,6 +842,7 @@ export const timelines: Partial<Record<string, Schedule>> = {
     source: "https://www.learningtheory.org/colt2027/",
   },
   ijcai: {
+    // https://2027.ijcai.org/ijcai-2027-call-for-workshops
     // https://2027.ijcai.org/ijcai-2027-submission-process/
     // https://2027.ijcai.org/primary-paper-initiative/
     // https://2027.ijcai.org/ijcai-2027-call-for-papers-ai4science/
@@ -651,11 +851,18 @@ export const timelines: Partial<Record<string, Schedule>> = {
     // https://2027.ijcai.org/ijcai-2027-call-for-papers-ai-for-social-good/
     submission: "Main and special tracks · Full paper including appendix",
     events: [
-      ["2027-01-04", "Main track · Abstract, author names and contact details due · 23:59 AoE"],
-      ["2027-01-11", "All authors · Registration, final author list and ORCID due · 23:59 AoE"],
+      ["2027-01-04", "Main track · Title and abstract due · 23:59 AoE"],
+      ["2027-01-04", "Main track · Author names and contact details due · 23:59 AoE"],
+      ["2027-01-11", "All authors · Register and complete the author information form · 23:59 AoE"],
       ["2027-01-11", "Main track · Reciprocal reviewer nomination or exemption request · 23:59 AoE"],
+      ["2027-01-11", "Final author list locked · 23:59 AoE"],
+      ["2027-01-11", "All authors · ORCID validation due · 23:59 AoE"],
       ["2027-01-18", "Non-primary paper fee due · USD 100 · 23:59 AoE"],
+      ["2027-02-05", "Workshop proposals due · Time zone unspecified"],
       ["2027-02-25", "Main track · Summary rejection notices · 23:59 AoE"],
+      ["2027-03-12", "Workshop acceptance notifications"],
+      ["2027-03-21", "Workshop websites ready"],
+      ["2027-03-21", "Workshop calls for papers ready"],
       ["2027-03-30", "Main track · Author response · ends 23:59 AoE", "2027-04-02"],
       ["2027-04-21", "Main and special tracks · Paper decisions · 23:59 AoE"],
       ["2027-05-07", "Main track · Camera-ready due · 23:59 AoE"],
@@ -664,11 +871,14 @@ export const timelines: Partial<Record<string, Schedule>> = {
       ["2027-06-01", "AI and Health · Camera-ready due · 23:59 AoE"],
       ["2027-06-01", "AI, the Arts and Creativity · Camera-ready due · 23:59 AoE"],
       ["2027-08-07", "Kyoto conference", "2027-08-13"],
+      ["2027-08-07", "Kyoto workshops", "2027-08-09"],
       ["2027-08-15", "Hengqin satellite event", "2027-08-17"],
+      ["2027-08-15", "Hengqin workshops"],
     ],
     source: "https://2027.ijcai.org/ijcai-2027-call-for-papers-main-track/",
   },
   tacl: {
+    // https://transacl.org/ojs/index.php/tacl/author/instructions/proof
     // Review stages and decisions: https://transacl.org/index.php/tacl/about
     source: "https://transacl.org/index.php/tacl/about/submissions",
     review: [
@@ -678,11 +888,26 @@ export const timelines: Partial<Record<string, Schedule>> = {
       ["Reviewer selection", "Target of seven more days"],
       ["Reviews due", "Three weeks after the review request"],
       ["B · Conditional acceptance", "Submit revisions within two months. If needed, a second review has a three-week deadline."],
+      ["B · Reactivation receipt", "Contact the editors if there is no confirmation within 5–7 days"],
       ["C · Invited resubmission", "Revise and resubmit within three months"],
       ["D · Rejection", "Wait 12 months unless the revision is effectively a new paper"],
       ["First-author limit", "One new paper every three months. Invited resubmissions, action editors and standing reviewers are exempt."],
       ["Prior ARR submission", "Wait nine months from the first of the latest cycle month, including desk rejections and lottery exclusions"],
       ["Prior ACL, AACL, EACL, NAACL or EMNLP submission", "Wait nine months from the conference submission deadline, including desk rejections"],
+      ["Final version", "Due within six weeks of acceptance"],
+      ["Final version receipt", "Contact the editors if there is no confirmation within 3–5 business days"],
+      ["Metadata and author checks", "Target of 3–5 business days"],
+      ["Action editor approval", "Target of seven business days. Changes may be requested."],
+      ["Transfer to MIT Press", "Target of one business day after technical approval"],
+      ["Production at MIT Press", "About 35 business days overall, assuming prompt author replies. Stage estimates below are approximate."],
+      ["Copy-editing", "15 business days"],
+      ["Typesetting and proof release", "10 business days, then proofs go to the author and proofreader"],
+      ["Author proof corrections", "Three business days"],
+      ["Proofreading", "Five business days, then the press sends corrections to the compositor"],
+      ["Revised proof", "Five business days to return it to the press and proofreader"],
+      ["Second proof check", "Three business days, then final corrections go to the compositor"],
+      ["Final proof and file request", "Two business days for the press to check the proof and request PDF and XML files"],
+      ["Online publication", "Five business days for staging, review and publication of the final files"],
     ],
   },
   sciencerobotics: {

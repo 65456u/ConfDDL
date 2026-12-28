@@ -130,7 +130,7 @@ export const conferences: Conference[] = [
       submissionCount: 19525,
       submissionCountScope: "valid, format-compliant submissions",
     },
-    location: "California, USA",
+    location: "San Francisco, CA, USA",
     website: "https://iclr.cc/Conferences/2027",
     submissionLink: "https://iclr.cc/Conferences/2027/CallForPapers",
     deadline: {
@@ -141,7 +141,7 @@ export const conferences: Conference[] = [
       minute: 59,
       offset: "-12:00",
     },
-    note: "ICLR 2027: Apr 26–30 in California (city and venue TBA); abstract deadline Sep 18, 2026; paper deadline Sep 25, 2026 (AoE).",
+    note: "ICLR 2027 at Moscone Center in San Francisco. Main conference Apr 26–28 and workshops Apr 29–30. Abstracts were due Sep 18 and papers Sep 25, 2026 (AoE).",
   },
   {
     id: "aistats",
@@ -330,7 +330,16 @@ export const conferences: Conference[] = [
     },
     location: "Hong Kong",
     website: "https://iccv.thecvf.com/Conferences/2027",
-    note: "ICCV 2027 in Hong Kong lists workshops and tutorials Oct 3–4 and main sessions Oct 5–7. The venue description lists Oct 2–8. The main paper deadline is unannounced.",
+    submissionLink: "https://iccv.thecvf.com/Conferences/2027/CallForPapers",
+    deadline: {
+      year: 2027,
+      month: 3,
+      day: 11,
+      hour: 23,
+      minute: 59,
+      offset: "-12:00",
+    },
+    note: "ICCV 2027 in Hong Kong. Enrollment Mar 4 and papers Mar 11 (AoE, no extensions). Workshops and tutorials Oct 3–4 and main sessions Oct 5–7. The venue description lists Oct 2–8.",
   },
   {
     id: "eccv",
@@ -349,7 +358,16 @@ export const conferences: Conference[] = [
     },
     location: "Malmö, Sweden",
     website: "https://eccv.ecva.net/Conferences/2026",
-    note: "ECCV 2026 main submissions are closed; the conference is Sep 8-12 in Malmö. The next ECCV cycle is 2028.",
+    submissionLink: "https://eccv.ecva.net/Conferences/2026/CallForPapers",
+    deadline: {
+      year: 2026,
+      month: 3,
+      day: 5,
+      hour: 22,
+      minute: 0,
+      offset: "+00:00",
+    },
+    note: "ECCV 2026 took place Sep 8–12 in Malmö. Submissions are closed. The 2028 submission dates are unconfirmed.",
   },
   {
     id: "ijcv",
@@ -400,8 +418,9 @@ export const conferences: Conference[] = [
     name: "Conference on Empirical Methods in Natural Language Processing",
     acronym: "EMNLP",
     area: "Natural Language Processing",
-    location: "TBD",
-    website: "https://2026.emnlp.org/",
+    location: "Cancún, Mexico (planned)",
+    // Estimate from https://2026.emnlp.org/
+    website: "https://2027.aclweb.org/calls/tutorials/",
     deadline: {
       year: 2027,
       month: 5,
@@ -411,7 +430,7 @@ export const conferences: Conference[] = [
       offset: "-12:00",
       estimated: true,
     },
-    note: "EMNLP 2027 venue and submission dates are TBA; estimate uses the EMNLP 2026 ARR submission deadline (May 25, 2026). The linked site is for EMNLP 2026.",
+    note: "EMNLP 2027 is planned for early November in Cancún. The ARR cycle is unconfirmed. The estimate uses the May 25, 2026 submission deadline.",
   },
   {
     id: "tacl",
@@ -446,8 +465,9 @@ export const conferences: Conference[] = [
     name: "Conference on Robot Learning",
     acronym: "CoRL",
     area: "Robotics",
-    location: "TBD",
-    website: "https://www.corl.org/",
+    location: "Paris, France",
+    // Estimate from https://www.corl.org/contributions
+    website: "https://www.robot-learning.org/",
     deadline: {
       year: 2027,
       month: 5,
@@ -457,7 +477,7 @@ export const conferences: Conference[] = [
       offset: "-12:00",
       estimated: true,
     },
-    note: "CoRL 2027 venue and CFP pending; estimate uses the CoRL 2026 full-paper deadline (May 28, 2026; abstract due May 25, 2026).",
+    note: "CoRL 2027 will take place in Paris. Dates and the CFP are pending. The estimate uses the May 28, 2026 paper deadline (abstracts due May 25).",
   },
   {
     id: "tro",
